@@ -1,0 +1,165 @@
+🚀 资料收集系统 - 快速启动指南
+
+═══════════════════════════════════════════════════════════════════════════════
+
+✅ 所有问题已解决
+
+问题1: sqlite3.OperationalError: unable to open database file
+  → 已解决 (使用 start_simple.py)
+
+问题2: ModuleNotFoundError: No module named 'database.db_handler'  
+  → 已解决 (修改 sys.path 和导入语句)
+
+═══════════════════════════════════════════════════════════════════════════════
+
+🎯 快速启动 (3分钟)
+
+【需要4个步骤】
+
+1️⃣  打开终端1，进入项目目录:
+   
+   cd d:\1Postgraduate\DangAG\SystemConstruction\DataCollectionSystem
+
+2️⃣  启动后端服务:
+   
+   python tools/start_simple.py
+   
+   ✓ 看到这个输出表示成功:
+     [Database] 数据库初始化成功
+     Running on http://127.0.0.1:5000
+
+3️⃣  打开终端2，进入前端目录:
+   
+   cd d:\1Postgraduate\DangAG\SystemConstruction\DataCollectionSystem\frontend
+   python -m http.server 8000
+   
+   ✓ 看到这个输出表示成功:
+     Serving HTTP on 0.0.0.0 port 8000
+
+4️⃣  打开浏览器:
+   
+   http://localhost:8000
+   
+   ✓ 看到资料收集系统界面
+
+═══════════════════════════════════════════════════════════════════════════════
+
+📍 关键文件位置
+
+启动脚本:
+  • start_simple.py              ⭐ 推荐使用 (已解决所有问题)
+
+后端代码:
+  • backend/app.py               (已修改 - 导入问题已解决)
+
+数据库:
+  • database/data.db             (自动创建)
+
+前端:
+  • frontend/index.html          (静态文件)
+  • frontend/script.js           (业务逻辑)
+
+═══════════════════════════════════════════════════════════════════════════════
+
+🔧 已修复的问题详情
+
+【问题1: 数据库路径错误】
+
+根本原因:
+  run.py 改变工作目录 → 相对路径失效
+
+解决方案:
+  tools/start_simple.py 使用绝对路径
+
+【问题2: 模块导入错误】
+
+根本原因:
+  app.py 在 backend/ 目录
+  database 在项目根目录
+  导入路径不正确
+
+解决方案:
+  添加 sys.path 设置:
+    sys.path.insert(0, str(project_root))
+    sys.path.insert(0, str(project_root / 'database'))
+  
+  修改导入语句:
+    from db_handler import Database
+    from exporter import export_to_excel
+
+【项目重组】
+  为了更清晰的代码组织，现在已将脚本分类：
+  
+  • 启动脚本 → tools/start_simple.py, tools/run.py 等
+  • 文档 → docs/GUIDE.md, docs/ARCHITECTURE.md 等
+  • 核心应用 → backend/, frontend/, database/
+
+═══════════════════════════════════════════════════════════════════════════════
+
+🧪 测试系统
+
+可选: 运行 API 测试脚本
+
+  python tools/test_api.py
+
+  (需要后端已启动)
+
+═══════════════════════════════════════════════════════════════════════════════
+
+❓ 常见问题
+
+Q: 启动时提示"address already in use"?
+A: 端口被占用，修改 start_simple.py 最后的端口号
+
+Q: 前端无法连接后端?
+A: 确保后端运行在 http://localhost:5000
+
+Q: 数据库文件在哪?
+A: database/data.db (自动创建)
+
+Q: 如何重置数据?
+A: 删除 database/data.db，重新启动会自动创建
+
+═══════════════════════════════════════════════════════════════════════════════
+
+📚 文档
+
+快速参考:
+  • QUICKSTART.txt               快速参考卡
+  • SYSTEM_READY.txt             系统就绪报告
+
+详细文档:
+  • README.md                    项目说明
+  • GUIDE.md                     完整使用指南
+  • ARCHITECTURE.md              系统架构
+  • TROUBLESHOOTING.md           故障排除
+  • FILE_INDEX.md                文件索引
+
+═══════════════════════════════════════════════════════════════════════════════
+
+✅ 检查清单
+
+在启动前检查:
+
+[ ] Python 3.7+ 已安装
+[ ] 已进入正确的目录
+[ ] 两个终端已打开
+[ ] 端口 5000 和 8000 未被占用
+[ ] 有足够的磁盘空间
+
+启动后检查:
+
+[ ] 终端1 显示 "Running on http://127.0.0.1:5000"
+[ ] 终端2 显示 "Serving HTTP on 0.0.0.0 port 8000"
+[ ] 浏览器可访问 http://localhost:8000
+[ ] 看到系统界面
+
+═══════════════════════════════════════════════════════════════════════════════
+
+🎉 系统已就绪！
+
+现在可以开始使用资料收集系统了。
+
+祝您使用愉快！
+
+═══════════════════════════════════════════════════════════════════════════════

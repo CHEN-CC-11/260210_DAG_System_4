@@ -1,0 +1,250 @@
+📦 资料收集系统 - 项目结构
+
+═══════════════════════════════════════════════════════════════════════════════
+
+✨ 重组后的项目目录结构
+
+DataCollectionSystem/
+│
+├── 📂 backend/                      🎯 后端应用
+│   ├── app.py                       Flask 主应用
+│   ├── requirements.txt             Python 依赖
+│   └── database/                    内部链接到根目录 database/
+│
+├── 📂 frontend/                     🎨 前端应用
+│   ├── index.html                   主界面
+│   ├── script.js                    业务逻辑
+│   ├── styles.css                   样式表
+│   └── advanced.js                  高级功能
+│
+├── 📂 database/                     💾 数据存储
+│   ├── data.db                      SQLite 数据库（自动创建）
+│   ├── db_handler.py                数据库操作类
+│   └── exporter.py                  Excel 导出模块
+│
+├── 📂 tools/                        🛠️ 工具脚本（新建）
+│   ├── start_simple.py              ⭐ 推荐启动脚本
+│   ├── run.py                       备用启动脚本
+│   ├── start.py                     跨平台启动脚本
+│   ├── test_api.py                  API 测试脚本
+│   └── init_demo_data.py            演示数据初始化脚本
+│
+├── 📂 docs/                         📚 文档（新建）
+│   ├── GUIDE.md                     完整使用指南
+│   ├── ARCHITECTURE.md              系统架构文档
+│   └── TROUBLESHOOTING.md           问题排除指南
+│
+├── 📂 exports/                      📁 导出文件夹
+│   └── (自动生成)                   导出的 Excel 文件存放位置
+│
+├── 📂 Sample/                       📋 示例资料
+│   └── 整理与移交指南/
+│
+├── 📋 核心文档（根目录）
+│   ├── README.md                    项目说明
+│   ├── QUICKSTART.txt               快速参考
+│   ├── STARTUP_GUIDE.txt            启动指南
+│   ├── SYSTEM_READY.txt             系统就绪报告
+│   ├── config.py                    配置文件
+│   ├── DELIVERY_REPORT.txt          交付报告
+│   ├── COMPLETION_CHECKLIST.md      完成清单
+│   └── FILE_INDEX.md                文件索引
+
+═══════════════════════════════════════════════════════════════════════════════
+
+📊 文件归类
+
+【核心应用文件】（保留在根目录）
+
+✅ backend/                          Flask 后端应用
+✅ frontend/                         Web 前端界面
+✅ database/                         SQLite 数据库和操作模块
+✅ exports/                          数据导出文件夹
+
+【工具脚本】（已移至 tools/ 文件夹）
+
+✅ tools/start_simple.py             主推荐启动脚本
+✅ tools/run.py                      原始启动脚本（备用）
+✅ tools/start.py                    高级启动脚本
+✅ tools/test_api.py                 API 测试脚本
+✅ tools/init_demo_data.py           演示数据初始化
+
+【文档文件】（已移至 docs/ 文件夹）
+
+✅ docs/GUIDE.md                     完整使用指南
+✅ docs/ARCHITECTURE.md              系统架构说明
+✅ docs/TROUBLESHOOTING.md           故障排除指南
+
+【根目录文档】（核心说明）
+
+✅ README.md                         项目概述
+✅ QUICKSTART.txt                    快速开始
+✅ STARTUP_GUIDE.txt                 启动指南（已更新）
+✅ SYSTEM_READY.txt                  系统状态报告
+
+═══════════════════════════════════════════════════════════════════════════════
+
+🚀 使用指引
+
+【新的启动方式】
+
+1️⃣  启动后端（推荐方式）
+   python tools/start_simple.py
+
+2️⃣  启动前端
+   cd frontend
+   python -m http.server 8000
+
+3️⃣  打开浏览器
+   http://localhost:8000
+
+═══════════════════════════════════════════════════════════════════════════════
+
+📚 文档指引
+
+┌─ 快速上手
+│  ├─ 第一步: 查看 README.md               项目总体介绍
+│  ├─ 第二步: 查看 QUICKSTART.txt          快速参考
+│  └─ 第三步: 查看 docs/GUIDE.md           完整使用指南
+│
+├─ 技术深入
+│  ├─ docs/ARCHITECTURE.md                 系统架构（数据库/API）
+│  ├─ backend/app.py                       Flask 应用代码
+│  └─ frontend/script.js                   前端逻辑代码
+│
+└─ 问题排查
+   ├─ docs/TROUBLESHOOTING.md              常见问题解决
+   └─ SYSTEM_READY.txt                     系统状态检查
+
+═══════════════════════════════════════════════════════════════════════════════
+
+🔄 迁移说明（从旧结构到新结构）
+
+【之前的文件位置】→【现在的文件位置】
+
+start_simple.py         →    tools/start_simple.py
+run.py                  →    tools/run.py
+start.py                →    tools/start.py
+test_api.py             →    tools/test_api.py
+init_demo_data.py       →    tools/init_demo_data.py
+
+GUIDE.md                →    docs/GUIDE.md
+ARCHITECTURE.md         →    docs/ARCHITECTURE.md
+TROUBLESHOOTING.md      →    docs/TROUBLESHOOTING.md
+
+═══════════════════════════════════════════════════════════════════════════════
+
+✅ 重组优势
+
+【代码更清晰】
+• 核心应用文件集中在根目录
+• 工具脚本单独放在 tools 文件夹
+• 文档统一放在 docs 文件夹
+
+【更容易维护】
+• 启动脚本分类管理（不会混淆）
+• 文档易于查找和更新
+• 新项目成员能快速了解结构
+
+【易于扩展】
+• tools/ 可以继续添加更多工具脚本
+• docs/ 可以添加更多技术文档
+• 保留足够的空间用于新功能
+
+【生产就绪】
+• 清晰的文件组织
+• 良好的可维护性
+• 易于版本控制和协作
+
+═══════════════════════════════════════════════════════════════════════════════
+
+📝 命名约定
+
+【Python 脚本】
+• 主脚本使用小写：start_simple.py, test_api.py
+• 模块文件：db_handler.py, exporter.py
+
+【文档文件】
+• Markdown 文档：GUIDE.md, ARCHITECTURE.md
+• 文本文档：README.md, QUICKSTART.txt
+• 报告文档：SYSTEM_READY.txt, DELIVERY_REPORT.txt
+
+【目录名称】
+• 小写单词：tools, docs, backend, frontend, database
+• 导出文件夹：exports（可能包含特殊字符文件名）
+
+═══════════════════════════════════════════════════════════════════════════════
+
+🎯 项目架构一览
+
+┌─────────────────────────────────────────────────────────────┐
+│                    用户使用层                                │
+│  浏览器 (http://localhost:8000)                             │
+└──────────────────────┬──────────────────────────────────────┘
+                       │
+        ┌──────────────┴──────────────┐
+        │                             │
+        ▼                             ▼
+┌─────────────────┐        ┌─────────────────────┐
+│    前端文件     │        │     后端 API        │
+│  frontend/      │        │   backend/app.py    │
+│  (HTML/CSS/JS)  │        │   (Flask)           │
+└─────────────────┘        └────────┬────────────┘
+                                    │
+                           ┌────────┴────────┐
+                           │                 │
+                           ▼                 ▼
+                    ┌─────────────┐   ┌─────────────┐
+                    │  数据库层   │   │  导出模块   │
+                    │ database/   │   │ exporter.py │
+                    │ data.db     │   └─────────────┘
+                    └─────────────┘
+
+工具脚本            ┌──────────────────┐
+(tools/)            │  启动脚本组      │
+                    │  测试脚本组      │
+                    │  初始化脚本      │
+                    └──────────────────┘
+
+文档库              ┌──────────────────┐
+(docs/)             │  使用指南        │
+                    │  架构文档        │
+                    │  问题排除        │
+                    └──────────────────┘
+
+═══════════════════════════════════════════════════════════════════════════════
+
+💡 建议
+
+【首次使用】
+1. 查看 README.md 了解项目
+2. 查看 STARTUP_GUIDE.txt 快速启动
+3. 查看 docs/GUIDE.md 学习使用
+
+【遇到问题】
+1. 查看 docs/TROUBLESHOOTING.md
+2. 运行 tools/test_api.py 测试系统
+3. 检查 SYSTEM_READY.txt 系统状态
+
+【系统维护】
+1. 定期备份 database/data.db
+2. 清理 exports/ 中的旧文件
+3. 查看 docs/ 中的文档更新
+
+═══════════════════════════════════════════════════════════════════════════════
+
+📞 快速参考
+
+启动后端:       python tools/start_simple.py
+启动前端:       cd frontend && python -m http.server 8000
+测试 API:       python tools/test_api.py
+初始化演示数据: python tools/init_demo_data.py
+
+查看指南:       docs/GUIDE.md
+查看架构:       docs/ARCHITECTURE.md
+解决问题:       docs/TROUBLESHOOTING.md
+
+═══════════════════════════════════════════════════════════════════════════════
+
+版本: 2.0 (重组版本)
+日期: 2026 年 2 月 10 日
